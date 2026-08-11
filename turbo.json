@@ -1,0 +1,17 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build:app": {
+      "outputs": ["dist/**", ".output/**"],
+      "dependsOn": ["^build:app"]
+    },
+    "dev:app": {
+      "cache": false,
+      "persistent": true
+    },
+    "preview": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}
