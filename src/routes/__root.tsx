@@ -13,6 +13,15 @@ import { getCartFn } from '../server/db'
 
 const DATA_LAYER_INIT = `window.dataLayer = window.dataLayer || [];`
 
+const GTM_INIT = `(function (w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        }); var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-NW9H4DTP');`
+
 export const Route = createRootRoute({
   loader: async () => {
     const cart = await getCartFn()
@@ -46,10 +55,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: DATA_LAYER_INIT }} />
+        <script dangerouslySetInnerHTML={{ __html: GTM_INIT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
       <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
+        <noscript>
+          <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NW9H4DTP" height="0" width="0" style={{ display: 'none', visibility: 'hidden' }}></iframe>
+        </noscript>
         <Header />
         <main className="min-h-[60vh]">
           {children}
